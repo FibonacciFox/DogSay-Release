@@ -1,0 +1,12 @@
+{
+    admin 0.0.0.0:2019
+}
+
+{$DOGSAY_DOMAIN} {
+    handle_path /livekit/* {
+        reverse_proxy livekit:7880
+    }
+    handle {
+        reverse_proxy dogsay-server:8080
+    }
+}

@@ -1,0 +1,60 @@
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    command: caddy run --config /etc/caddy/Caddyfile --adapter caddyfile --resume
+    environment:
+      - DOGSAY_DOMAIN=${DOGSAY_DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - dogsay-server
+      - livekit
+    networks:
+      - dogsay
+
+  dogsay-server:
+    image: ${DOGSAY_IMAGE:-ghcr.io/fibonaccifox/dogsay-server:latest}
+    restart: unless-stopped
+    environment:
+      - DataDirectory=/app/data
+      - Jwt__Key=${JWT_SECRET}
+      - LiveKit__Url=wss://${DOGSAY_DOMAIN}/livekit
+      - LiveKit__ApiUrl=http://livekit:7880
+      - LiveKit__ApiKey=${LIVEKIT_API_KEY}
+      - LiveKit__ApiSecret=${LIVEKIT_API_SECRET}
+      - Setup__Token=${SETUP_TOKEN}
+      - Caddy__AdminUrl=http://caddy:2019
+      - ForwardedHeaders__KnownNetworks__0=172.16.0.0/12
+      - ForwardedHeaders__KnownNetworks__1=10.0.0.0/8
+    volumes:
+      - dogsay_data:/app/data
+    networks:
+      - dogsay
+
+  livekit:
+    image: livekit/livekit-server:latest
+    restart: unless-stopped
+    ports:
+      - "7882:7882/udp"
+      - "3478:3478/udp"
+    command: --config /etc/livekit.yaml
+    volumes:
+      - ./livekit.yaml:/etc/livekit.yaml:ro
+    networks:
+      - dogsay
+
+volumes:
+  dogsay_data:
+  caddy_data:
+  caddy_config:
+
+networks:
+  dogsay:
+    driver: bridge

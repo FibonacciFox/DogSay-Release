@@ -1,0 +1,22 @@
+port: 7880
+
+room:
+  empty_timeout: 60
+  departure_timeout: 20
+
+rtc:
+  udp_port: 7882
+  use_external_ip: true
+
+turn:
+  enabled: true
+  domain: __DOGSAY_DOMAIN__
+  udp_port: 3478
+
+keys:
+  __LIVEKIT_API_KEY__: __LIVEKIT_API_SECRET__
+
+webhook:
+  api_key: __LIVEKIT_API_KEY__
+  urls:
+    - "http://dogsay-server:8080/api/webhooks/livekit"
