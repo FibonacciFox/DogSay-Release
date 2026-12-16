@@ -2,9 +2,17 @@
 
 Self-hosted voice, screen-sharing, and text messenger with automatic HTTPS (Caddy), LiveKit SFU voice/60 FPS streaming, and an embedded web admin panel.
 
-## Download Desktop Client (Windows)
+## Download Clients
 
-Download the latest Windows installer (`DogSay-Setup-win-x64.exe`, registers `dogsay://` invite links) or portable archive (`DogSay-win-x64.zip`) from [**Releases**](https://github.com/FibonacciFox/DogSay-Release/releases/latest).
+Grab the latest release from [**Releases**](https://github.com/FibonacciFox/DogSay-Release/releases/latest):
+
+- **Windows (x64):** `DogSay-Setup-win-x64-*.exe` (installer with `dogsay://` invite links) or `DogSay-win-x64-*.zip` (portable).
+- **macOS (Apple Silicon & Intel):** `DogSay-macos-arm64-*.zip` (M1–M4) or `DogSay-macos-x64-*.zip` (Intel). Unzip `DogSay.app` into `/Applications`. Because test builds are not notarized with an Apple Developer certificate, run this once before the first launch:
+  ```bash
+  xattr -cr /Applications/DogSay.app && codesign --force --deep --sign - /Applications/DogSay.app
+  ```
+- **Linux (x64):** `DogSay-linux-x64-*.tar.gz` — extract and run `./DogSay.Desktop`.
+- **Android (arm64-v8a):** `DogSay-android-arm64-*.apk`.
 
 ## Install Server on a Linux VPS (1 command)
 
